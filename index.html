@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EarnPro – Download the app and start earning</title>
+  <meta name="description" content="Complete simple tasks, collect coins and redeem them to UPI, Google Pay or Amazon Pay. Download the EarnPro APK.">
+  <meta name="theme-color" content="#F0F9E2">
+  <meta property="og:title" content="EarnPro – Download the app and start earning">
+  <meta property="og:description" content="Complete simple tasks, collect coins and redeem them. Use my referral code for a head start.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root{--ink:#143D1F;--muted:#5b7a63;--lime1:#B5EC5F;--lime2:#8ED63A;--green:#2E7D32}
+    *{box-sizing:border-box;margin:0}
+    html,body{min-height:100%}
+    body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#F0F9E2;
+      background-image:radial-gradient(60% 40% at 15% 0%,rgba(181,236,95,.55),transparent 70%),radial-gradient(50% 40% at 100% 20%,rgba(46,125,50,.20),transparent 70%),radial-gradient(60% 50% at 50% 100%,rgba(181,236,95,.35),transparent 70%);
+      background-attachment:fixed;padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+    main{width:100%;max-width:460px;display:flex;flex-direction:column;gap:16px}
+    .glass{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(234,248,213,.72) 55%,rgba(255,255,255,.70));
+      -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.85);border-radius:20px;
+      box-shadow:0 10px 30px rgba(46,125,50,.16)}
+    header.hero{padding:28px 22px 24px;text-align:center}
+    .logo{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 22px rgba(46,125,50,.25);display:block;margin:0 auto 14px}
+    h1{font-size:30px;font-weight:900;letter-spacing:-.02em}
+    .tag{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.45}
+    .ref{padding:20px 20px 18px;text-align:center}
+    .ref small{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+    .code{margin:12px 0 14px;padding:14px 10px;border-radius:16px;border:1px solid rgba(169,229,111,.9);
+      background:linear-gradient(135deg,rgba(181,236,95,.32),rgba(255,255,255,.6));font-size:30px;font-weight:900;letter-spacing:.34em;padding-left:calc(10px + .34em);word-break:break-all}
+    .code.none{font-size:15px;letter-spacing:0;font-weight:700;color:var(--muted);padding:16px 12px}
+    button,.btn{font:inherit;cursor:pointer;border:0}
+    .copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:999px;font-weight:800;font-size:15px;
+      color:var(--ink);background:rgba(255,255,255,.8);border:1px solid rgba(46,125,50,.35)}
+    .copy:active{transform:scale(.97)}
+    .dl{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;width:100%;padding:17px 20px;border-radius:999px;
+      font-size:18px;font-weight:900;color:var(--ink);background:linear-gradient(135deg,var(--lime1),var(--lime2));border:1px solid rgba(255,255,255,.9);
+      box-shadow:0 10px 24px rgba(46,125,50,.30)}
+    .dl[aria-disabled=true]{opacity:.55;pointer-events:none;box-shadow:none}
+    .dl:active{transform:scale(.985)}
+    .dl-wrap{padding:18px}
+    .meta{margin-top:10px;text-align:center;font-size:13px;color:var(--muted)}
+    .steps{padding:20px 22px}
+    .steps h2{font-size:16px;margin-bottom:14px}
+    ol{list-style:none;padding:0;display:grid;gap:14px}
+    li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:#2f4d37}
+    li b{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--ink);background:linear-gradient(135deg,var(--lime1),var(--lime2));border:1px solid #fff}
+    footer{text-align:center;font-size:12px;color:var(--muted);padding:4px 8px}
+    .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;transition:.25s}
+    .toast.on{opacity:1;transform:translate(-50%,0)}
+  </style>
+</head>
+<body>
+<main>
+  <header class="hero glass">
+    <img class="logo" src="icon-192.png" alt="EarnPro logo" width="84" height="84">
+    <h1>EarnPro</h1>
+    <p class="tag">Complete simple tasks, collect coins and redeem them to UPI, Google Pay or Amazon Pay.</p>
+  </header>
+
+  <section class="ref glass" id="refCard">
+    <small>Referral code</small>
+    <div class="code" id="code" aria-live="polite">—</div>
+    <button class="copy" id="copyBtn" type="button" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+      <span id="copyLabel">Copy code</span>
+    </button>
+  </section>
+
+  <section class="glass dl-wrap">
+    <a class="dl" id="dlBtn" href="#" aria-disabled="true" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5"/><path d="M4 20h16"/></svg>
+      <span id="dlLabel">Checking latest version…</span>
+    </a>
+    <p class="meta" id="meta">Android APK · free</p>
+  </section>
+
+  <section class="steps glass">
+    <h2>How to get started</h2>
+    <ol>
+      <li><b>1</b><span>Tap <strong>Download EarnPro APK</strong>. Your referral code is copied automatically.</span></li>
+      <li><b>2</b><span>Open the file and allow <strong>“Install unknown apps”</strong> for your browser if Android asks.</span></li>
+      <li><b>3</b><span>Sign in with Google, then paste the code in <strong>Invite &amp; Earn → Have a Referral Code?</strong></span></li>
+    </ol>
+  </section>
+
+  <footer>© EarnPro · Always download from this page to get the latest version.</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var PROJECT_ID = "earnpro-9d105";
+  var API_KEY = "AIzaSyBwCADTKJcblGj4MqI9t8p5nU9Xm8l1zTQ";
+  var RELEASE_DOC = "settings/appRelease";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var codeEl = $("code"), copyBtn = $("copyBtn"), copyLabel = $("copyLabel");
+  var dlBtn = $("dlBtn"), dlLabel = $("dlLabel"), meta = $("meta"), toastEl = $("toast");
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toast.t);
+    toast.t = setTimeout(function () { toastEl.classList.remove("on"); }, 1800);
+  }
+
+  function readRef() {
+    var raw = new URLSearchParams(location.search).get("ref") || "";
+    raw = raw.trim().toUpperCase();
+    if (/^[A-Z0-9_-]{3,24}$/.test(raw)) {
+      try { localStorage.setItem("earnpro_ref", raw); } catch (e) {}
+      return raw;
+    }
+    try { return localStorage.getItem("earnpro_ref") || ""; } catch (e) { return ""; }
+  }
+
+  var ref = readRef();
+  if (ref) {
+    codeEl.textContent = ref;
+    copyBtn.hidden = false;
+  } else {
+    codeEl.textContent = "No referral code in this link";
+    codeEl.classList.add("none");
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? resolve() : reject(); } catch (e) { reject(e); } finally { document.body.removeChild(ta); }
+    });
+  }
+
+  copyBtn.addEventListener("click", function () {
+    copyText(ref).then(function () {
+      copyLabel.textContent = "Copied!";
+      toast("Referral code copied");
+      setTimeout(function () { copyLabel.textContent = "Copy code"; }, 1800);
+    }, function () { toast("Couldn't copy – long-press the code instead"); });
+  });
+
+  function setLink(url, version) {
+    dlBtn.href = url;
+    dlBtn.removeAttribute("aria-disabled");
+    dlLabel.textContent = "Download EarnPro APK";
+    meta.textContent = version ? "Version " + version + " · Android APK · free" : "Android APK · free";
+  }
+  function setUnavailable(message) {
+    dlBtn.setAttribute("aria-disabled", "true");
+    dlBtn.href = "#";
+    dlLabel.textContent = "Download coming soon";
+    meta.textContent = message;
+  }
+
+  dlBtn.addEventListener("click", function () {
+    if (dlBtn.getAttribute("aria-disabled") === "true") return;
+    if (ref) copyText(ref).then(function () { toast("Referral code copied – paste it in the app"); }, function () {});
+  });
+
+  function str(field) { return field && typeof field.stringValue === "string" ? field.stringValue : ""; }
+
+  function load() {
+    var url = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/" + RELEASE_DOC + "?key=" + API_KEY;
+    fetch(url, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (doc) {
+        var f = doc.fields || {};
+        var apk = str(f.apkUrl);
+        if (!/^https?:\/\//i.test(apk)) return setUnavailable("The latest APK isn't published yet. Please check back soon.");
+        setLink(apk, str(f.version));
+      })
+      .catch(function () {
+        setUnavailable("Couldn't load the latest version. Refresh the page to try again.");
+      });
+  }
+  load();
+})();
+</script>
+</body>
+</html>

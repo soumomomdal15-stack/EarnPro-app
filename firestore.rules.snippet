@@ -1,0 +1,81 @@
+// ADD inside "match /databases/{database}/documents { ... }" in your firestore.rules
+// Owners only – keeps the bot token away from normal app users.
+// (Use the SAME email list as SUPER_ADMINS in index.html.)
+match /admin_private/{docId} {
+  allow read, write: if request.auth != null
+    && request.auth.token.email_verified == true
+    && request.auth.token.email in [
+      "soumomomdal15@gmail.com",
+      "soumomandal15@gmail.com",
+      "soumomandal3@gmail.com"
+    ];
+}
+
+// Token-free bot list shown in the Add Task form (only if your rules don't already allow app_config):
+match /app_config/{docId} {
+  allow read: if request.auth != null;
+  allow write: if request.auth != null && request.auth.token.email_verified == true
+    && request.auth.token.email in [
+      "soumomomdal15@gmail.com", "soumomandal15@gmail.com", "soumomandal3@gmail.com"
+    ];
+}
+
+// Review comment pools: app users can NOT read these (the Cloud Function uses admin access).
+match /review_pools/{taskId} {
+  allow read, write: if request.auth != null && request.auth.token.email_verified == true
+    && request.auth.token.email in [
+      "soumomomdal15@gmail.com", "soumomandal15@gmail.com", "soumomandal3@gmail.com"
+    ];
+}
+
+// Cloudflare Worker URL (Admin Panel -> Telegram Bots). Owners write, signed-in users read.
+match /settings/{docId} {
+  allow read: if request.auth != null;
+  allow write: if request.auth != null && request.auth.token.email_verified == true
+    && request.auth.token.email in [
+      "soumomomdal15@gmail.com", "soumomandal15@gmail.com", "soumomandal3@gmail.com"
+    ];
+}
+
+// Commission log written by the Admin Panel when a referred user's proof is approved.
+match /referral_history/{docId} {
+  allow read, write: if request.auth != null && request.auth.token.email_verified == true
+    && request.auth.token.email in [
+      "soumomomdal15@gmail.com", "soumomandal15@gmail.com", "soumomandal3@gmail.com"
+    ];
+}
+// settings/referralConfig is covered by the settings rule above: every signed-in user reads it (the app needs it), only owners write.
+
+// Coupons. Owners manage them; signed-in users read and redeem (the app does it in one transaction).
+match /coupons/{code} {
+  allow read: if request.auth != null;
+  allow create, delete: if request.auth != null && request.auth.token.email_verified == true
+    && request.auth.token.email in [
+      "soumomomdal15@gmail.com", "soumomandal15@gmail.com", "soumomandal3@gmail.com"
+    ];
+  allow update: if (request.auth != null && request.auth.token.email_verified == true
+      && request.auth.token.email in [
+        "soumomomdal15@gmail.com", "soumomandal15@gmail.com", "soumomandal3@gmail.com"
+      ])
+    || (request.auth != null
+      && resource.data.active == true
+      && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimedCount'])
+      && request.resource.data.claimedCount == resource.data.claimedCount + 1);
+  match /claims/{claimId} {
+    allow create: if request.auth != null;
+    allow read, delete: if request.auth != null && request.auth.token.email_verified == true
+      && request.auth.token.email in [
+        "soumomomdal15@gmail.com", "soumomandal15@gmail.com", "soumomandal3@gmail.com"
+      ];
+  }
+  match /redeemers/{userId} {
+    allow read, write: if request.auth != null;
+  }
+}
+// Note: without a Cloud Function these client-side rules cannot stop a determined user from tampering with their own redeemers count.
+// For tamper-proof limits move redemption into a function (needs the Blaze plan).
+
+// Public release info for the Vercel landing page (APK link, version, landing address). Everyone may read it; only owners write via the general settings rule.
+match /settings/appRelease {
+  allow read: if true;
+}
