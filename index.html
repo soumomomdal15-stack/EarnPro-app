@@ -95,6 +95,7 @@
   var PROJECT_ID = "earnpro-9d105";
   var API_KEY = "AIzaSyBwCADTKJcblGj4MqI9t8p5nU9Xm8l1zTQ";
   var RELEASE_DOC = "settings/appRelease";
+  var LOCAL_APK_CANDIDATES = ["./app-debug.apk", "./debug.apk"];
 
   var $ = function (id) { return document.getElementById(id); };
   var codeEl = $("code"), copyBtn = $("copyBtn"), copyLabel = $("copyLabel");
@@ -146,15 +147,22 @@
     }, function () { toast("Couldn't copy – long-press the code instead"); });
   });
 
-  function setLink(url, version) {
+  function setLink(url, version, isLocal) {
     dlBtn.href = url;
+    if (isLocal) {
+      dlBtn.setAttribute("download", "");
+    } else {
+      dlBtn.removeAttribute("download");
+    }
     dlBtn.removeAttribute("aria-disabled");
     dlLabel.textContent = "Download EarnPro APK";
     meta.textContent = version ? "Version " + version + " · Android APK · free" : "Android APK · free";
   }
+
   function setUnavailable(message) {
     dlBtn.setAttribute("aria-disabled", "true");
     dlBtn.href = "#";
+    dlBtn.removeAttribute("download");
     dlLabel.textContent = "Download coming soon";
     meta.textContent = message;
   }
@@ -166,6 +174,28 @@
 
   function str(field) { return field && typeof field.stringValue === "string" ? field.stringValue : ""; }
 
+  function checkLocalApk(fallbackMessage) {
+    var index = 0;
+    function tryNext() {
+      if (index >= LOCAL_APK_CANDIDATES.length) {
+        return setUnavailable(fallbackMessage);
+      }
+      var file = LOCAL_APK_CANDIDATES[index++];
+      fetch(file, { method: "HEAD", cache: "no-store" })
+        .then(function (res) {
+          if (res.ok) {
+            setLink(file, "Direct", true);
+          } else {
+            tryNext();
+          }
+        })
+        .catch(function () {
+          tryNext();
+        });
+    }
+    tryNext();
+  }
+
   function load() {
     var url = "https://firestore.googleapis.com/v1/projects/" + PROJECT_ID + "/databases/(default)/documents/" + RELEASE_DOC + "?key=" + API_KEY;
     fetch(url, { cache: "no-store" })
@@ -173,11 +203,13 @@
       .then(function (doc) {
         var f = doc.fields || {};
         var apk = str(f.apkUrl);
-        if (!/^https?:\/\//i.test(apk)) return setUnavailable("The latest APK isn't published yet. Please check back soon.");
-        setLink(apk, str(f.version));
+        if (!/^https?:\/\//i.test(apk)) {
+          return checkLocalApk("The latest APK isn't published yet. Please check back soon.");
+        }
+        setLink(apk, str(f.version), false);
       })
       .catch(function () {
-        setUnavailable("Couldn't load the latest version. Refresh the page to try again.");
+        checkLocalApk("Couldn't load the latest version. Refresh the page to try again.");
       });
   }
   load();
